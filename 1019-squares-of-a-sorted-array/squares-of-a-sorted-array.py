@@ -4,9 +4,9 @@ class Solution(object):
         :type nums: List[int]
         :rtype: List[int]
         """
+        res=[]
         left=0
         right=len(nums)-1
-        res=[]
         while left<=right:
             if abs(nums[left])>abs(nums[right]):
                 res.append(nums[left]**2)
@@ -16,5 +16,3 @@ class Solution(object):
                 right-=1
         res.reverse()
         return res
-                
-
