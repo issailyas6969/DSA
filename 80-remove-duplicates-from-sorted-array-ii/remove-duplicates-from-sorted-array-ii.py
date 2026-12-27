@@ -5,11 +5,11 @@ class Solution(object):
         :rtype: int
         """
         n=len(nums)
-        if n<=2:
+        if n<2:
             return n
-        l=2
+        left=2
         for right in range(2,n):
-            if nums[right]!=nums[l-2]:
-                nums[l]=nums[right]
-                l+=1
-        return l
+            if nums[right]!=nums[left-2]:
+                nums[left]=nums[right]
+                left+=1
+        return left
