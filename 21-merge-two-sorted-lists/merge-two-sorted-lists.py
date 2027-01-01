@@ -22,8 +22,6 @@ class Solution(object):
             curr=curr.next
         if list1:
             curr.next=list1
-        elif list2:
+        if list2:
             curr.next=list2
         return dummy.next
-
-        
