@@ -9,27 +9,23 @@ class Solution(object):
         :type head: Optional[ListNode]
         :rtype: None Do not return anything, modify head in-place instead.
         """
-        if not head:
-            return None
         slow,fast=head,head
         while fast and fast.next:
             slow=slow.next
             fast=fast.next.next
-        prev,curr=None,slow.next
+        second=slow.next
         slow.next=None
-        while curr:
-            temp=curr.next
-            curr.next=prev
-            prev=curr
-            curr=temp
-        first,second=head,prev
+        prev=None
         while second:
-            tmp1=first.next
-            tmp2=second.next
+            temp=second.next
+            second.next=prev
+            prev=second
+            second=temp
+        first=head
+        second=prev
+        while second:
+            tmp1,tmp2=first.next,second.next
             first.next=second
             second.next=tmp1
-            first=tmp1
-            second=tmp2
-
-
-        
+            first,second=tmp1,tmp2
+        return first
